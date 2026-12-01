@@ -12,10 +12,6 @@ def hello_world(message):
     return f"Hello world!: {message}"
 
 
-def repeat_three_times(filepath: str) -> str:
-    """讀取檔案內容並重複三次。"""
-    with open(filepath, mode="r", encoding="utf-8") as f:
-        content = f.read().strip()
-        
-    # 將內容重複 3 次，中間用換行隔開
-    return "\n".join([content] * 3)
+def repeat_three_times(value: str) -> str:
+    """將輸入值重複三次。"""
+    return "\n".join([value] * 3)
