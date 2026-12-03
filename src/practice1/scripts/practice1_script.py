@@ -5,7 +5,6 @@ import click
 from practice1.practice1 import hello_world, repeat_three_times
 
 
-
 @click.command()
 @click.option("--message", help="Type a message to say")
 @click.option(

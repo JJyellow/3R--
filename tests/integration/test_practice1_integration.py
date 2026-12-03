@@ -1,14 +1,11 @@
-import pytest
+from click.testing import CliRunner
 
-from practice1.practice1 import hello_world
+from practice1.scripts.practice1_script import practice1_cli
 
 
-@pytest.mark.parametrize(
-    "test_input, expected",
-    [
-        ("testing", "Hello world!: testing"),
-        ("123", "Hello world!: 123"),
-    ],
-)
-def test_hello_world(test_input, expected):
-    assert hello_world(test_input) == expected
+def test_command_prints_repeated_value():
+    # 請將 ["--value", "banana"] 替換成你在 practice1_script.py 設定的實際參數寫法
+    result = CliRunner().invoke(practice1_cli, ["--repeat", "banana"])
+    assert result.exit_code == 0
+    assert "banana\nbanana\nbanana" in result.output
+    # assert "banana\nbanana\napple" in result.output

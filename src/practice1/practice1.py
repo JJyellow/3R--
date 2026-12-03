@@ -13,5 +13,8 @@ def hello_world(message):
 
 
 def repeat_three_times(value: str) -> str:
-    """將輸入值重複三次。"""
-    return "\n".join([value] * 3)
+    """將輸入值去除前後空白後重複三次。"""
+    if not value or not value.strip():
+        raise ValueError("value cannot be empty")
+    cleaned = value.strip()
+    return "\n".join([cleaned] * 3)

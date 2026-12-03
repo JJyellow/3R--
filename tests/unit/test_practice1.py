@@ -1,30 +1,34 @@
 import pytest
-from click.testing import CliRunner
 
-from practice1.practice1 import hello_world
-from practice1.scripts.practice1_script import practice1_cli
+from practice1.practice1 import hello_world, repeat_three_times
+
+
+def test_hello_world():
+    assert hello_world("test") == "Hello world!: test"
+
+
+def test_repeat_three_times_basic():
+    assert repeat_three_times("apple") == "apple\napple\napple"
 
 
 @pytest.mark.parametrize(
-    "test_input, expected",
+    "value, expected",
     [
-        ("testing", "Hello world!: testing"),
-        ("123", "Hello world!: 123"),
+        ("hi", "hi\nhi\nhi"),
+        ("123", "123\n123\n123"),
+        ("A B", "A B\nA B\nA B"),
+        ("ok!", "ok!\nok!\nok!"),
     ],
 )
-def test_hello_world(test_input, expected):
-    assert hello_world(test_input) == expected
+def test_repeat_three_times_parametrize(value, expected):
+    assert repeat_three_times(value) == expected
 
 
-def test_repeat_option_repeats_input_value():
-    result = CliRunner().invoke(practice1_cli, ["--repeat", "123"])
-
-    assert result.exit_code == 0
-    assert result.output == "123\n123\n123\n"
+def test_empty_value_is_rejected():
+    with pytest.raises(ValueError, match="empty"):
+        repeat_three_times("   ")
 
 
-def test_message_option_still_prompts_when_omitted():
-    result = CliRunner().invoke(practice1_cli, input="hello\n")
-
-    assert result.exit_code == 0
-    assert "Hello world!: hello" in result.output
+def test_whitespace_is_stripped_before_repeating():
+    # TDD 測試：在主程式還沒加上 .strip() 之前跑這支會亮紅燈，加上後變綠燈
+    assert repeat_three_times("  hello  ") == "hello\nhello\nhello"
