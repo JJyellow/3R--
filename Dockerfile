@@ -15,6 +15,7 @@ COPY src src/
 # Install the package
 RUN pip install --no-cache-dir .
 
-# Configure the command to run when running the container
-# See https://docs.docker.com/engine/reference/builder/#entrypoint
-ENTRYPOINT [ "practice1" ]
+EXPOSE 8000
+
+# Run FastAPI server
+CMD ["uvicorn", "practice1.api:app", "--host", "0.0.0.0", "--port", "8000"]
