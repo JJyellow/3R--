@@ -1,7 +1,6 @@
 """Minimal unit tests for pixel CSV analysis."""
 
 import pytest
-
 from fastapi.testclient import TestClient
 
 from practice1.api import app
