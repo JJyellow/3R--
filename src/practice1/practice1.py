@@ -1,4 +1,5 @@
 """Core validation and RGB statistics logic for pixel CSV files."""
+
 from pathlib import Path
 from typing import IO, Any, Union
 

@@ -2,11 +2,10 @@
 
 import pytest
 
-from practice1.practice1 import analyze_pixel_csv
-
 from fastapi.testclient import TestClient
 
 from practice1.api import app
+from practice1.practice1 import analyze_pixel_csv
 
 
 def test_valid_heart_csv() -> None:
@@ -19,7 +18,6 @@ def test_bad_csv_raises_error() -> None:
     """測試缺少欄位的壞 CSV 是否會正確報錯。"""
     with pytest.raises(ValueError):
         analyze_pixel_csv("data/bad_pixels.csv", width=5, height=2)
-
 
 
 def test_api_health_and_predict() -> None:
