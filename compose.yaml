@@ -1,6 +1,7 @@
 services:
   backend:
     build: .
+    image: jjyellow/practice1:0.2.0
     entrypoint: ["uvicorn", "practice1.api:app", "--host", "0.0.0.0", "--port", "8080"]
     ports:
       - "127.0.0.1:8080:8080"
@@ -13,7 +14,7 @@ services:
   frontend:
     build: https://github.com/jjyellow/3R-frontend.git#v1.0.0
     environment:
-      BACKEND_URL: http://backend:8080
+      BACKEND_URL: ${BACKEND_URL:-http://backend:8080}
     ports:
       - "127.0.0.1:8501:8501"
     depends_on:

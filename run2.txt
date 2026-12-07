@@ -1,0 +1,4 @@
+Dimensions: 16x16
+R mean: 239.41
+G mean: 154.80
+B mean: 168.16

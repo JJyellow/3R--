@@ -37,7 +37,10 @@ def analyze_pixel_csv(
             f"Expected {expected_pixels} pixels for {width}x{height}, got {len(df)}."
         )
 
-    sub = df[REQUIRED_COLUMNS].copy()
+    if df.isna().any().any():
+        raise ValueError("CSV values must not be missing or NaN.")
+
+    sub = df.copy()
     for col in REQUIRED_COLUMNS:
         sub[col] = pd.to_numeric(sub[col], errors="coerce")
     if sub.isna().any().any():
@@ -47,16 +50,15 @@ def analyze_pixel_csv(
         if (sub[channel] < 0).any() or (sub[channel] > 255).any():
             raise ValueError(f"Channel '{channel}' values must be between 0 and 255.")
 
-    sub = sub.astype(int)
     logger.info("Successfully validated %sx%s pixel CSV.", width, height)
 
     return {
         "width": width,
         "height": height,
         "channel_means": {
-            "r": round(float(sub["r"].mean()), 2),
-            "g": round(float(sub["g"].mean()), 2),
-            "b": round(float(sub["b"].mean()), 2),
+            "r": float(sub["r"].mean()),
+            "g": float(sub["g"].mean()),
+            "b": float(sub["b"].mean()),
         },
         "pixels": sub.to_dict(orient="records"),
     }
