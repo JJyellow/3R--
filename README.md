@@ -11,9 +11,9 @@ A reproducible Python package, CLI tool, and FastAPI backend for validating flat
 | **Frontend Repository** |  https://github.com/JJyellow/3R-frontend.git (Tag: `v1.0.0`) |
 | **Backend Docker Hub** | https://hub.docker.com/r/jjyellow/practice1 (`jjyellow/practice1:0.2.0`) |
 | **Frontend Docker Hub** |  https://hub.docker.com/r/jjyellow/3r-frontend (`jjyellow/3r-frontend:1.0.0`) |
-| **Demonstrated Commit SHA** | `<貼上你合併完所有修改後的最新 main commit SHA>` |
-| **GitHub Actions CI Run** | https://github.com/JJyellow/3R--/actions |
-| **Pull Requests & History** | https://github.com/JJyellow/3R--/pulls?q=is%3Apr |
+| **Demonstrated Commit SHA** | 30698886c0f185e71bec4c8aebf59df98d680600 |
+| **GitHub Actions CI Run** | https://github.com/JJyellow/3R--/actions/runs/47886182651 |
+| **Pull Requests & History** | https://github.com/JJyellow/3R--/pulls?q=is%3Apr+state%3Aclosed |
 
 ## 2. Dataset, Question & Declared Processing Behavior
 
@@ -67,7 +67,7 @@ docker compose up --build
 ## 5. 3R Verification Captures & Logs
 
 * **Environment**: `Python 3.12` inside `.venv` vs. `python:3.12-slim` in `jjyellow/practice1:0.2.0`
-* **Input Identity**: `data/heart_16x16.csv` (`sha256sum`: `<貼上 sha256sum data/heart_16x16.csv 的結果>`)
+* **Input Identity**: `data/heart_16x16.csv` (`sha256sum`: 3a231e21212639e000b4ec68317a27fecc183551c3fdc8aed91fcad882fd44b4  data/heart_16x16.csv)
 
 ### A. Repeatability (Same Local Environment, Two Runs)
 
